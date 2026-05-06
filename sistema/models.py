@@ -17,3 +17,4 @@ class Usuario(db.Model, UserMixin): # essa tabela vai ter o login
     email = db.Column(db.String, nullable = True, unique = True)
     senha = db.Column(db.String, nullable = True)
     user = db.relationship('Diagnosticos', backref='user', lazy=True)
+
