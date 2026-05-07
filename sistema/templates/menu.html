@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block titulo %} Menu - Agendamentos {% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Cadastrar Nova Sala</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form_sala.csrf_token }}
+                    <div class="mb-3">
+                        {{ form_sala.nome.label(class="form-label") }}
+                        {{ form_sala.nome(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_sala.tamanho.label(class="form-label") }}
+                        {{ form_sala.tamanho(class="form-select") }}
+                    </div>
+                    <button type="submit" name="btn_sala" class="btn btn-success w-100">Salvar Sala</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Novo Agendamento</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form_agendamento.csrf_token }}
+                    <div class="mb-3">
+                        {{ form_agendamento.nome.label(class="form-label") }}
+                        {{ form_agendamento.nome(class="form-control") }}
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form_agendamento.id_usuario.label(class="form-label") }}
+                            {{ form_agendamento.id_usuario(class="form-select") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_agendamento.id_sala.label(class="form-label") }}
+                            {{ form_agendamento.id_sala(class="form-select") }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form_agendamento.inicio.label(class="form-label") }}
+                            {{ form_agendamento.inicio(class="form-control", type="date") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_agendamento.inicio_hora.label(class="form-label") }}
+                            {{ form_agendamento.inicio_hora(class="form-control", type="time") }}
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            {{ form_agendamento.fim_dia.label(class="form-label") }}
+                            {{ form_agendamento.fim_dia(class="form-control", type="date") }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_agendamento.fim_hora.label(class="form-label") }}
+                            {{ form_agendamento.fim_hora(class="form-control", type="time") }}
+                        </div>
+                    </div>
+                    <button type="submit" name="btn_agendamento" class="btn btn-primary w-100">Confirmar Agendamento</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
